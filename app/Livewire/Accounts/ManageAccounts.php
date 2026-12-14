@@ -6,6 +6,7 @@ use App\Models\Account;
 use App\Models\Transaction;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 
@@ -101,15 +102,24 @@ class ManageAccounts extends Component
             if (! $account) {
                 return;
             }
-            $account->update($validated);
+            DB::transaction(function () use ($household, $account, $validated): void {
+                $difference = (float) $validated['balance'] - (float) $account->balance;
+                $account->update($validated);
+                $household->increment('initial_balance', $difference);
+            });
             $this->selectedAccountId = $account->id;
             $this->statusMessage = 'Akun berhasil diperbarui.';
         } else {
-            $newAccount = $household->accounts()->create([
-                ...$validated,
-                'user_id' => auth()->id(),
-                'is_active' => true,
-            ]);
+            $newAccount = DB::transaction(function () use ($household, $validated): Account {
+                $account = $household->accounts()->create([
+                    ...$validated,
+                    'user_id' => auth()->id(),
+                    'is_active' => true,
+                ]);
+                $household->increment('initial_balance', (float) $validated['balance']);
+
+                return $account;
+            });
             $this->selectedAccountId = $newAccount->id;
             $this->statusMessage = 'Akun berhasil ditambahkan.';
         }
@@ -138,7 +148,10 @@ class ManageAccounts extends Component
         $account = $this->scopedAccount($this->confirmDeleteId);
         if ($account) {
             $deletedId = $account->id;
-            $account->delete();
+            DB::transaction(function () use ($account): void {
+                auth()->user()->household->decrement('initial_balance', (float) $account->balance);
+                $account->delete();
+            });
             $this->statusMessage = 'Akun berhasil dihapus.';
 
             if ($this->selectedAccountId === $deletedId) {

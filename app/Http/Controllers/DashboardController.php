@@ -100,7 +100,10 @@ class DashboardController extends Controller
             ->take(3)
             ->values();
 
-        $netBalance = (float) $household->initial_balance + $allTimeIncome - $allTimeExpense;
+        // Akun nonaktif tidak ikut total dompet, jadi tidak ikut saldo beranda juga.
+        $inactiveBalance = (float) $household->accounts()->where('is_active', false)->sum('balance');
+
+        $netBalance = (float) $household->initial_balance + $allTimeIncome - $allTimeExpense - $inactiveBalance;
 
         return view('pages.dashboard', [
             'thisMonthIncome' => $thisMonthIncome,

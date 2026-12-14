@@ -163,7 +163,7 @@ class MonthlySimulationTest extends TestCase
             ->get('/')
             ->assertSee(number_format(5000000, 0, ',', '.')) // Income
             ->assertSee(number_format(600000, 0, ',', '.')) // Expense
-            ->assertSee(number_format(4400000, 0, ',', '.')) // Total Balance
+            ->assertSee(number_format(6900000, 0, ',', '.')) // Total Balance
             ->assertSee('Makanan')
             ->assertSee('Belanja Dapur');
 
