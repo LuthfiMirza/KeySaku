@@ -2,10 +2,14 @@ import {
     Chart,
     BarController,
     DoughnutController,
+    LineController,
     BarElement,
     ArcElement,
+    LineElement,
+    PointElement,
     CategoryScale,
     LinearScale,
+    Filler,
     Tooltip,
     Legend
 } from 'chart.js';
@@ -14,10 +18,14 @@ import {
 Chart.register(
     BarController,
     DoughnutController,
+    LineController,
     BarElement,
     ArcElement,
+    LineElement,
+    PointElement,
     CategoryScale,
     LinearScale,
+    Filler,
     Tooltip,
     Legend
 );

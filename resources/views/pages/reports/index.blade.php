@@ -4,7 +4,7 @@
     @php
         $balanceIsPositive = $monthlyBalance >= 0;
         $daysInMonth = $selectedMonth->daysInMonth;
-        $daysRemaining = max(1, now()->diffInDays(now()->endOfMonth()));
+        $daysRemaining = max(1, now()->daysInMonth - now()->day);
         $savingsPercentage = $totalIncome > 0 ? min(100, max(0, round(($monthlyBalance / $totalIncome) * 100))) : 25;
     @endphp
 
