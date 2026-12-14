@@ -20,6 +20,7 @@ Status: BELUM / JALAN / SELESAI
 | 7 | Export PDF/CSV | SELESAI | feat/export |
 | 8 | CategorySuggester v1 | SELESAI | feat/category-suggester |
 | 9 | Frontend: redesign + migrasi format uang | SELESAI | feat/frontend-rework |
+| 10 | Saldo beranda vs dompet + perbaikan UI | SELESAI | fix/balance-sync-and-ui-bugs |
 
 ---
 
