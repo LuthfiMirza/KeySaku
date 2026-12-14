@@ -90,7 +90,8 @@ class ManageAccounts extends Component
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:100'],
             'type' => ['required', Rule::in(Account::types())],
-            'balance' => ['required', 'numeric', 'min:0'],
+            // Pengeluaran bisa membuat saldo minus, jadi batas 0 hanya untuk akun baru.
+            'balance' => ['required', 'numeric', ...($this->editingId ? [] : ['min:0'])],
             'icon' => ['nullable', 'string', 'max:50'],
             'color' => ['required', 'string', 'max:20'],
         ]);

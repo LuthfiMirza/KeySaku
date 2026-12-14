@@ -485,7 +485,7 @@
                     <label for="acc-balance" class="block text-xs font-bold uppercase tracking-wide text-slate-400 mb-1.5">
                         Saldo Saat Ini (Rp)
                     </label>
-                    <input id="acc-balance" wire:model="balance" type="number" min="0" step="1000" placeholder="0"
+                    <input id="acc-balance" wire:model="balance" type="number" @unless ($editingId) min="0" @endunless step="any" placeholder="0"
                            class="block w-full rounded-2xl border-slate-200 bg-slate-50/50 px-4 py-3 text-sm focus:border-indigo-500 focus:bg-white focus:ring-indigo-500">
                     @error('balance') <p class="mt-1 text-xs text-rose-500">{{ $message }}</p> @enderror
                 </div>
