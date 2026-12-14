@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Actions\ProvisionHouseholdForUser;
+use App\Actions\ReconcileOpeningBalance;
 use App\Models\Account;
 use App\Models\Budget;
 use App\Models\Category;
@@ -44,6 +45,7 @@ class DemoSeeder extends Seeder
         $this->seedTransactions($user, $categories, $accounts);
         $this->seedBudgets($user, $categories);
         $this->seedSavings($user);
+        app(ReconcileOpeningBalance::class)->handle($user->household);
 
         $this->command?->info('Demo data ready: demo@keysaku.test / password');
     }
