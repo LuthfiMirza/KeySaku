@@ -403,9 +403,9 @@ Catatan implementasi:
 - docs/SCHEMA.md sudah usang, tidak mencerminkan skema sebenarnya
   sejak beberapa task lalu (household_id, initial_balance, source,
   raw_voice_text semua belum tercatat di sana)
-- 33 advisory keamanan composer di 11 package (guzzlehttp/guzzle,
-  laravel/framework, symfony/*, league/commonmark) — sudah ada sebelum
-  Task 7, belum pernah ditangani. Cek `composer audit` untuk detail
+- ~~Advisory keamanan composer (102 advisory di 16 package)~~ — SELESAI
+  di branch chore/composer-security-updates (composer update dalam
+  constraint yang sama; `composer audit` bersih)
 - Adopsi tema gelap (referensi: branch arsip ui/bento-dark-dashboard)
   — Task 9 sengaja dibatasi ke item konkretnya saja setelah
   dikonfirmasi ke user, tema visual belum diubah
